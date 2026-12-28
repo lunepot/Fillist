@@ -28,8 +28,8 @@
 --fg-3:rgba(235,235,245,.48);
 --fg-4:rgba(235,235,245,.26);
 
---glass-bg:rgba(24,24,28,.72);
---glass-bg-active:rgba(30,30,35,.86);
+--glass-bg:rgba(20,20,23,.74);
+--glass-bg-active:rgba(22,22,25,.88);
 --glass-blur:32px;
 --glass-sat:185%;
 --glass-border:rgba(255,255,255,.12);
@@ -38,15 +38,14 @@
 --glass-shadow:0 18px 44px -14px rgba(0,0,0,.68),0 2px 8px rgba(0,0,0,.26);
 
 --lens:rgba(255,255,255,.13);
---lens-press:rgba(255,255,255,.19);
 --lens-shadow:0 2px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.22);
 
---ctx-bg:rgba(28,28,33,.90);
---ctx-border:rgba(255,255,255,.14);
---ctx-line:rgba(255,255,255,.09);
---ctx-shadow:0 30px 70px -18px rgba(0,0,0,.82),0 8px 22px -6px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.20);
---ctx-dim:rgba(0,0,0,.34);
---ctx-item-hover:rgba(255,255,255,.09);
+--ctx-bg:rgba(17,17,19,.94);
+--ctx-border:rgba(255,255,255,.11);
+--ctx-line:rgba(255,255,255,.075);
+--ctx-shadow:0 28px 66px -16px rgba(0,0,0,.86),0 8px 22px -6px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.10);
+--ctx-dim:rgba(0,0,0,.42);
+--ctx-item-hover:rgba(255,255,255,.075);
 
 --plate:rgba(255,255,255,.044);
 --plate-hover:rgba(255,255,255,.076);
@@ -60,8 +59,8 @@
 --line-strong:rgba(255,255,255,.145);
 --dim:rgba(0,0,0,.36);
 
---edge-top:rgba(8,8,10,.88);
---edge-mid:rgba(8,8,10,.36);
+--edge-top:rgba(8,8,10,.94);
+--edge-mid:rgba(8,8,10,.46);
 --icon-frame-bg:linear-gradient(155deg,#f6f6f9 0%,#e4e5eb 100%);
 --icon-frame-ring:rgba(255,255,255,.16);
 --row-hover:rgba(255,255,255,.058);
@@ -107,7 +106,6 @@
 --glass-shadow:0 18px 42px -14px rgba(20,20,22,.18),0 2px 6px rgba(20,20,22,.06);
 
 --lens:#ffffff;
---lens-press:#fafaf8;
 --lens-shadow:0 2px 8px rgba(20,20,22,.09),0 1px 2px rgba(20,20,22,.04);
 
 --ctx-bg:rgba(255,255,255,.94);
@@ -129,8 +127,8 @@
 --line-strong:rgba(20,20,22,.14);
 --dim:rgba(20,19,17,.16);
 
---edge-top:rgba(246,245,242,.92);
---edge-mid:rgba(246,245,242,.38);
+--edge-top:rgba(246,245,242,.95);
+--edge-mid:rgba(246,245,242,.48);
 --icon-frame-bg:linear-gradient(155deg,#f8f8fa 0%,#ececef 100%);
 --icon-frame-ring:rgba(20,20,22,.07);
 --row-hover:rgba(20,20,22,.042);
@@ -250,12 +248,16 @@ display:grid;
 place-items:center;
 width:30px;
 height:30px;
-border-radius:50%;
+border-radius:9px;
 flex-shrink:0;
-background:#141417;
-box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.20),0 5px 12px -4px rgba(0,0,0,.55);
+background:linear-gradient(155deg,#1b1b20 0%,#101013 100%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 1px rgba(255,255,255,.10),0 4px 12px -4px rgba(0,0,0,.48);
 }
-.brand-mark svg{width:16px;height:16px}
+:root[data-theme="light"] .brand-mark{
+background:linear-gradient(155deg,#1f1f24 0%,#111114 100%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px -4px rgba(20,20,22,.24);
+}
+.brand-mark svg{width:17px;height:17px}
 
 .theme-toggle svg{transition:transform .48s var(--ease)}
 .theme-toggle .ic-sun{display:none}
@@ -302,7 +304,6 @@ pointer-events:none;
 z-index:1;
 transition:background-color .28s var(--ease);
 }
-.liquid-control.is-pressed .tab-lens-pill{background:var(--lens-press)}
 
 .desk-nav{display:none}
 
@@ -336,12 +337,14 @@ justify-self:start;
 display:inline-flex;
 align-items:center;
 gap:10px;
-height:46px;
-padding:0 17px 0 8px;
-border-radius:9999px;
+height:38px;
+padding:0 6px 0 2px;
+border-radius:11px;
+transition:opacity .26s var(--ease),transform .3s var(--ease);
 }
-.desk-brand:active{transform:scale(.965)}
-.desk-brand-name{font-size:15px;font-weight:660;letter-spacing:-.026em;color:var(--fg)}
+@media (hover:hover){.desk-brand:hover{opacity:.82}}
+.desk-brand:active{transform:scale(.96);opacity:.72}
+.desk-brand-name{font-size:17px;font-weight:700;letter-spacing:-.032em;color:var(--fg);line-height:1}
 
 .desk-tabs{
 width:424px;
@@ -529,9 +532,17 @@ pointer-events:none;
 will-change:transform;
 }
 .mob-topbar > *{pointer-events:auto}
-.mob-brand{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 7px;border-radius:9999px}
-.mob-brand:active{transform:scale(.96)}
-.mob-brand-name{font-size:15px;font-weight:660;letter-spacing:-.026em}
+.mob-brand{
+display:inline-flex;
+align-items:center;
+gap:9px;
+height:36px;
+padding:0 6px 0 2px;
+border-radius:10px;
+transition:opacity .26s var(--ease),transform .3s var(--ease);
+}
+.mob-brand:active{transform:scale(.96);opacity:.72}
+.mob-brand-name{font-size:16.5px;font-weight:700;letter-spacing:-.032em;line-height:1;color:var(--fg)}
 .mob-tools{display:flex;align-items:center;gap:8px}
 .mob-orb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--fg)}
 .mob-orb svg{width:17px;height:17px}
@@ -583,8 +594,8 @@ align-items:center;
 gap:10px;
 flex-shrink:0;
 height:48px;
-padding:0 16px 0 7px;
-border-radius:9999px;
+padding:0 15px 0 6px;
+border-radius:16px;
 background:var(--plate);
 border:1px solid var(--line);
 box-shadow:var(--plate-shadow);
@@ -944,8 +955,8 @@ width:min(268px,calc(100vw - 24px));
 padding:6px;
 border-radius:26px;
 background:var(--ctx-bg);
--webkit-backdrop-filter:blur(34px) saturate(195%);
-backdrop-filter:blur(34px) saturate(195%);
+-webkit-backdrop-filter:blur(32px) saturate(140%);
+backdrop-filter:blur(32px) saturate(140%);
 border:1px solid var(--ctx-border);
 box-shadow:var(--ctx-shadow);
 opacity:0;
@@ -1026,7 +1037,7 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
 
 @media (prefers-reduced-transparency:reduce){
 .glass-surface,.ctx-menu{backdrop-filter:none;-webkit-backdrop-filter:none}
-.glass-surface,.ctx-menu{background:#18181c;border-color:rgba(255,255,255,.22)}
+.glass-surface,.ctx-menu{background:#121214;border-color:rgba(255,255,255,.16)}
 :root[data-theme="light"] .glass-surface,:root[data-theme="light"] .ctx-menu{background:#ffffff;border-color:rgba(20,20,22,.16)}
 }
 
@@ -1046,7 +1057,7 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
 
 <header class="desk-nav" aria-label="Navigazione principale">
   <div class="desk-nav-inner">
-    <button class="desk-brand glass-surface" id="deskBrandBtn" type="button" aria-label="Fillist">
+    <button class="desk-brand" id="deskBrandBtn" type="button" aria-label="Fillist">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="2.6" rx="1.3" fill="#f5f5f7"/><rect x="4" y="10.7" width="12" height="2.6" rx="1.3" fill="#f5f5f7" opacity=".76"/><rect x="4" y="15.4" width="8" height="2.6" rx="1.3" fill="#f5f5f7" opacity=".50"/><circle cx="17.5" cy="16.7" r="1.6" fill="#e6b84c"/></svg>
       </span>
@@ -1118,7 +1129,7 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
 </header>
 
 <header class="mob-topbar" id="mobTopbar">
-  <button class="mob-brand glass-surface" id="mobBrandBtn" type="button" aria-label="Fillist">
+  <button class="mob-brand" id="mobBrandBtn" type="button" aria-label="Fillist">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="2.6" rx="1.3" fill="#f5f5f7"/><rect x="4" y="10.7" width="12" height="2.6" rx="1.3" fill="#f5f5f7" opacity=".76"/><rect x="4" y="15.4" width="8" height="2.6" rx="1.3" fill="#f5f5f7" opacity=".50"/><circle cx="17.5" cy="16.7" r="1.6" fill="#e6b84c"/></svg>
     </span>
@@ -1572,7 +1583,6 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
         drag = { id: e.pointerId, startX: e.clientX, baseL: state.l, moved: false };
         try { track.setPointerCapture(e.pointerId); } catch {}
       }
-      wrap.classList.add('is-pressed');
       if (!prefersReduced.matches) { state.targetPress = 1; wake(); }
     });
 
@@ -1588,7 +1598,6 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
     });
 
     function releasePress() {
-      wrap.classList.remove('is-pressed');
       if (state.targetPress !== 0) { state.targetPress = 0; wake(); }
     }
 
@@ -1597,7 +1606,6 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
       if (e.pointerId !== drag.id) return;
       const moved = drag.moved;
       drag = null;
-      wrap.classList.remove('is-pressed');
       state.isDragging = false;
       state.targetPress = 0;
       state.vl = clamp(state.vl, -850, 850);
@@ -1624,7 +1632,6 @@ body.booting .main-content{animation:contentFade .72s var(--ease) .1s both}
     track.addEventListener('pointercancel', (e) => {
       if (drag && e.pointerId === drag.id) {
         drag = null;
-        wrap.classList.remove('is-pressed');
         state.isDragging = false;
         state.targetPress = 0;
         targetFor(getIndex(), false);
